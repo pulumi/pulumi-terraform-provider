@@ -20,7 +20,7 @@ You will need to be using a version of Pulumi >= 3.147.0.
 
 In an existing project, run:
 
-{{< chooser language "typescript,python,go,csharp,java,yaml" >}}
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
 {{% choosable language typescript %}}
 
 ```console
@@ -134,12 +134,34 @@ Downloading provider: terraform-provider
 Note that the YAML language does not need an SDK.
 
 {{% /choosable %}}
+{{% choosable language hcl %}}
+
+HCL programs don't need `pulumi package add`.
+Declare the Terraform provider in `required_providers`, then run `pulumi install`:
+
+```hcl
+terraform {
+  required_providers {
+    random = {
+      source = "hashicorp/random"
+    }
+  }
+}
+```
+
+```console
+$ pulumi install
+```
+
+A source without the `pulumi/` prefix is bridged with `terraform-provider`.
+
+{{% /choosable %}}
 {{< /chooser >}}
 
 By following the instructions given, we have generated a Pulumi SDK for the provider and
 linked it into our project. We can now import the SDK we generate and consume a resource from it:
 
-{{< chooser language "typescript,python,go,csharp,java,yaml" >}}
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
 {{% choosable language typescript %}}
 
 ```ts
@@ -222,6 +244,23 @@ resources:
     type: random:Pet
     properties:
       length: 2
+```
+
+{{% /choosable %}}
+{{% choosable language hcl %}}
+
+```hcl
+terraform {
+  required_providers {
+    random = {
+      source = "hashicorp/random"
+    }
+  }
+}
+
+resource "random_pet" "pet" {
+  length = 2
+}
 ```
 
 {{% /choosable %}}
